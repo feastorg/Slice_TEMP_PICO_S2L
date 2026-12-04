@@ -827,6 +827,12 @@
 		)
 		(uuid "654bc0b4-7070-4069-8805-d9cec76c69a2")
 	)
+	(junction
+		(at 52.07 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2321b5d4-f156-46f3-8cb9-635c2137f2cf")
+	)
 	(no_connect
 		(at 53.34 114.3)
 		(uuid "01594b05-af39-4618-bf5a-2b8cc115eaaa")
@@ -1049,7 +1055,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 49.53) (xy 48.26 49.53)
+			(xy 45.72 49.53) (xy 52.07 49.53)
 		)
 		(stroke
 			(width 0)
@@ -1059,7 +1065,7 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 49.53) (xy 52.07 49.53)
+			(xy 52.07 49.53) (xy 60.96 49.53)
 		)
 		(stroke
 			(width 0)
@@ -2082,7 +2088,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 48.26 49.53 0)
+		(at 60.96 49.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2092,7 +2098,7 @@
 		(dnp no)
 		(uuid "7e46b8e1-6985-4b40-bcef-827d22c6bf89")
 		(property "Reference" "#FLG010"
-			(at 48.26 47.625 0)
+			(at 60.96 47.625 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2103,7 +2109,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 48.26 45.72 0)
+			(at 60.96 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2113,7 +2119,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 48.26 49.53 0)
+			(at 60.96 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2124,7 +2130,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 49.53 0)
+			(at 60.96 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2135,7 +2141,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 48.26 49.53 0)
+			(at 60.96 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
