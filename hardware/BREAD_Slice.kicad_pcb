@@ -572,7 +572,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "eced6024-b6ce-40bb-9a1a-3626ec9e5a44")
@@ -8138,7 +8138,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100n 50V X7R"
 			(at 0 1.68 0)
 			(layer "B.Fab")
 			(uuid "15228440-60d3-4b06-93ae-255cbf8e4bde")
