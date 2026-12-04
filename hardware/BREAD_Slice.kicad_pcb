@@ -143,7 +143,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "33k"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "8f014357-3be2-4c49-948b-ae090bc799d3")
@@ -170,6 +170,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bae97f82-bea7-40e3-9939-5b672f4e644e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0733KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36303fad-895f-4252-9c0d-cda0dd14655b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5545,6 +5557,167 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(layer "F.Cu")
+		(uuid "91b918ea-2bfd-4510-a086-725860a95f54")
+		(at 139.1 98.75 90)
+		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor handsolder")
+		(property "Reference" "R2"
+			(at 1.1 1.27 90)
+			(layer "F.SilkS")
+			(uuid "b4c5d3fb-38c6-4939-93cd-a62add2b34b1")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "68k"
+			(at 0 1.65 90)
+			(layer "F.Fab")
+			(uuid "fc390c3e-f046-4e2c-870b-cd1d80fd2b8b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7bf4b3f-64a0-42f6-909e-e4c8942e65d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "E-stop divider and pull-down: an open line reads LOW (stop)"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c394c740-bd76-4084-957f-837c8fef0e8a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0768KL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c4e5b6dc-0047-4d5e-9159-0465ccae5d12")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1d941945-df8a-4157-84a6-deb13d0e5dc5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/a4d66d05-b498-454f-8d54-68b671c284b9/85eace0f-84d3-4282-b9b7-662d2e1b2191")
+		(sheetname "/slice_template/")
+		(sheetfile "slice_template.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.227064 -0.735)
+			(end 0.227064 -0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "12f827f3-590c-411d-b9d8-10f08da8b208")
+		)
+		(fp_line
+			(start -0.227064 0.735)
+			(end 0.227064 0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2f857237-987a-4d44-9ee3-8f0dea48aa57")
+		)
+		(fp_rect
+			(start -1.85 -0.95)
+			(end 1.85 0.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "6feab059-4629-4564-b7cf-4e6f5d461313")
+		)
+		(fp_rect
+			(start -1 -0.625)
+			(end 1 0.625)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6ee1886d-780e-4da5-a683-1274991e66b3")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "84972566-bf48-43a6-854c-44329fed6527")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1 0 90)
+			(size 1.2 1.4)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.208333)
+			(net "/slice_template/ESTOP_MCU")
+			(uuid "46d70829-ce9e-481b-b772-c1117bb6004a")
+		)
+		(pad "2" smd roundrect
+			(at 1 0 90)
+			(size 1.2 1.4)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.208333)
+			(net "GND")
+			(uuid "26efbce9-095f-47bb-abc7-804d558f36ce")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
 		(layer "F.Cu")
 		(uuid "c51c915a-5be8-4bdb-bf6c-1a9e6e41ed62")
@@ -8780,12 +8953,12 @@
 		(uuid "e9364b98-e641-4640-8e71-493d3a77774f")
 	)
 	(segment
-		(start 136.105 96.755)
+		(start 139.1 99.75)
 		(end 141.54 102.19)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "/slice_template/ESTOP_MCU")
-		(uuid "211f53cf-b82c-4883-939f-a39ce04dd3f4")
+		(uuid "2459d995-1346-447e-92d2-00480e65374a")
 	)
 	(segment
 		(start 146.6 102.19)
@@ -8794,6 +8967,14 @@
 		(layer "F.Cu")
 		(net "/slice_template/ESTOP_MCU")
 		(uuid "341317e5-a32f-4a77-9206-b8841a79e574")
+	)
+	(segment
+		(start 136.105 96.755)
+		(end 139.1 99.75)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "/slice_template/ESTOP_MCU")
+		(uuid "56cb7444-81ac-4491-9aef-308ad000aa01")
 	)
 	(segment
 		(start 147.6 103.19)
@@ -8924,6 +9105,14 @@
 		(uuid "0cd4cd35-594d-446e-8bb5-9d7f6a2bda60")
 	)
 	(segment
+		(start 139.1 97.75)
+		(end 139.1 96.45)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "7786af18-04b4-45ce-8e97-10f4483fa5b4")
+	)
+	(segment
 		(start 139.4625 131.9)
 		(end 138.5 131.9)
 		(width 1)
@@ -9049,6 +9238,14 @@
 		(filling no)
 		(net "GND")
 		(uuid "208e304c-44d2-4ec9-a64f-463b4c9f3c3c")
+	)
+	(via
+		(at 139.1 96.45)
+		(size 0.8)
+		(drill 0.4)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "294c434d-47c0-4e91-80e0-6d48dc94776f")
 	)
 	(via
 		(at 128.7 110.445)
