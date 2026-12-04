@@ -7607,7 +7607,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -7762,12 +7762,12 @@
 			)
 		)
 		(property "Value" "22u 10V X5R"
-			(at 168.91 138.4236 0)
+			(at 162.3 141.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -8368,12 +8368,12 @@
 			)
 		)
 		(property "Value" "22u 10V X5R"
-			(at 179.07 138.4236 0)
+			(at 173.6 141.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -8612,7 +8612,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify left)
 			)
