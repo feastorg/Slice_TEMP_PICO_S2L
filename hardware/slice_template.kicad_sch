@@ -7601,7 +7601,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100n 50V X7R"
 			(at 168.91 128.2636 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7761,7 +7761,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "22u 10V X5R"
 			(at 168.91 138.4236 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8367,7 +8367,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "22u 10V X5R"
 			(at 179.07 138.4236 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8606,7 +8606,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 25V X5R"
 			(at 132.08 138.4237 0)
 			(show_name no)
 			(do_not_autoplace no)
