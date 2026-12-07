@@ -1,24 +1,67 @@
-# Slice Template
+# Slice Template: Pico, Small, 2-Layer (TEMP_PICO_S2L)
 
-Template for creating BREAD slices. Features Raspberry Pi Pico, small dimensions (70x100mm), 2 layers.
+A starting point for new BREAD Slice designs, not a board to manufacture on
+its own. It carries the parts every G3 slice shares: the bus socket, the
+AP63205 12 V to 5 V buck, a WS2812B status LED, the e-stop divider and solder
+jumpers that link each bus line to a Raspberry Pi Pico. The rest of the board
+is free for the new design.
 
-## Introduction
+**Board:** S, 70 × 100 mm, 2 layers · **MCU:** Raspberry Pi Pico (RP2040) ·
+**Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-[Short introduction on the project.]
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_TEMP_PICO_S2L/)
 
-## Usage
+## Connections
 
-[Explain how to use the project. Include examples and screenshots if applicable.]
+The template has no connector beyond the bus socket (J1). A design built
+from it adds its own here.
 
-## Documentation
+Solder jumpers JP1-JP4 link the bus lines to the Pico and are bridged by
+default. Cut one to isolate that line from the MCU.
 
-Please refer to the [docs](/docs) for more info.
+| Ref | Bus line | Pico pin |
+| --- | --- | --- |
+| JP1 | I2C_CLK (J1.3) | GPIO21 (I2C0 SCL) |
+| JP2 | I2C_DAT (J1.4) | GPIO20 (I2C0 SDA) |
+| JP3 | INT (J1.7) | GPIO22 |
+| JP4 | SYNC (J1.8) | GPIO26 |
 
----
+The Pico's GPIO are 3.3 V and not 5 V tolerant, and the bus I2C lines reach
+GPIO20 and GPIO21 with no level shifter. Keep the bus I2C at 3.3 V until
+that is fixed.
 
-<div align="center">
-  <p>
-    <img src="https://img.shields.io/badge/Developed_by-UWO--FAST--et--al-orange" alt="Developed by UWO-FAST et al.">
-    <img src="https://img.shields.io/badge/Powered_by-Open_Source-blue" alt="Powered by Open Source">
-  </p>
-</div>
+## Pico pin map
+
+| Pin | Net | Purpose |
+| --- | --- | --- |
+| GPIO0 | ESTOP_MCU | E-stop input, LOW = stop; R1 (33k) and R2 (68k) divide the bus line down (2.90 V at 4.3 V, 3.54 V at 5.25 V) |
+| GPIO1 | LED | WS2812B status LED (D1) data |
+| GPIO20 | I2C_DAT | bus I2C data (I2C0 SDA), through JP2 |
+| GPIO21 | I2C_CLK | bus I2C clock (I2C0 SCL), through JP1 |
+| GPIO22 | INT | bus interrupt, through JP3 |
+| GPIO26 | SYNC | bus sync, through JP4 |
+
+The slice's 5 V enters the Pico's VSYS through D2 (BAT54WS Schottky); VBUS,
+the micro-USB 5 V, stays unconnected.
+
+## Status
+
+- Built: not yet built; a template, not meant to be built as it stands. The
+  silkscreen title reads "BREAD Slice / Template / SLC_TEMP / R1 03-2026".
+- Tested: no bench records.
+- Known issues:
+  [#6](https://github.com/feastorg/Slice_TEMP_PICO_S2L/issues/6) (apply the
+  template fix pack and put the bus links on their routes),
+  [#13](https://github.com/feastorg/Slice_TEMP_PICO_S2L/issues/13) (no I2C
+  level shifter between the bus and the Pico).
+
+## Use
+
+Copy the template into a new Slice repository, then rename the board, its
+`slice.yaml` and its silkscreen title.
+
+Firmware: none yet (`firmware/` is a placeholder). A design built from the
+template reads the e-stop on GPIO0 with its internal pull-down turned off (it
+lowers the divided level), and with no pull-up, as
+[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
+requires of a G3 board.
