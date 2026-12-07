@@ -7655,23 +7655,10 @@
 			(uuid "b0de4937-1da2-4a13-b85c-f470935667c0")
 		)
 		(fp_text user "*"
-			(at -1.5 -0.25 180)
+			(at -2.4 1.2 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "4f2d0603-c977-4e8c-856c-03e36c788d39")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(fp_text user "*"
-			(at -1.5 -0.25 180)
-			(unlocked yes)
-			(layer "B.SilkS")
-			(uuid "ba724e80-d3b0-4153-95dd-10d8bc329a29")
 			(effects
 				(font
 					(size 1 1)
