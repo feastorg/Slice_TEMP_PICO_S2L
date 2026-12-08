@@ -1,5 +1,5 @@
-# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.2'
+# slice.yaml: BREAD Slice manifest, schema 2.4 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.4'
 id: slice-temp-pico-s2l
 name: Slice Template — Pico, Small, 2-Layer
 summary: Starter template for BREADS-compatible Slices using Raspberry Pi Pico on a small 2-layer PCB
@@ -18,6 +18,8 @@ hardware:
   mcu:
     form_factor: pico
   core: v1
+  legend:
+    name: PICO S
 interfaces:
   host:
     address_default: null
