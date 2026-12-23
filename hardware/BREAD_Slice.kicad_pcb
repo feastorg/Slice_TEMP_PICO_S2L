@@ -7901,17 +7901,6 @@
 		(layer "Edge.Cuts")
 		(uuid "4260f0a8-ef1b-41f3-bf98-9e2ac46a984a")
 	)
-	(gr_text "${SOURCE_STAMP}"
-		(at 157.6 41.05 0)
-		(layer "F.SilkS")
-		(uuid "a28abbb0-f810-5528-8e85-3537d469e11d")
-		(effects
-			(font
-				(size 0.9 0.9)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "GND"
 		(at 127.9027 78.2171 315)
 		(layer "F.SilkS")
@@ -8040,6 +8029,17 @@
 			(font
 				(size 0.8 0.8)
 				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "${SOURCE_STAMP}"
+		(at 157.6 41.05 0)
+		(layer "F.SilkS")
+		(uuid "a28abbb0-f810-5528-8e85-3537d469e11d")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -8224,8 +8224,16 @@
 		(uuid "3d94b388-adb3-4b91-80fc-071562173125")
 	)
 	(segment
+		(start 139.2625 132.1)
+		(end 137.5 132.1)
+		(width 1)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "86be52b7-7b2d-4d19-957e-3a29c89342af")
+	)
+	(segment
 		(start 139.4625 131.9)
-		(end 138.5 131.9)
+		(end 139.2625 132.1)
 		(width 1)
 		(layer "F.Cu")
 		(net "GND")
@@ -8233,7 +8241,7 @@
 	)
 	(segment
 		(start 137.5 129.7)
-		(end 137.5 131.9)
+		(end 137.5 132.1)
 		(width 1)
 		(layer "F.Cu")
 		(net "GND")
@@ -8259,7 +8267,7 @@
 		(uuid "06be86cb-a16a-4841-9fca-7ec98fb5f648")
 	)
 	(via
-		(at 137.5 131.9)
+		(at 137.5 132.1)
 		(size 0.8)
 		(drill 0.4)
 		(layers "F.Cu" "B.Cu")
@@ -8404,7 +8412,7 @@
 		(uuid "5184507b-3d7a-43c7-9445-035250e01f9b")
 	)
 	(via
-		(at 131.175 111.92)
+		(at 131.325 111.445)
 		(size 0.8)
 		(drill 0.4)
 		(layers "F.Cu" "B.Cu")
@@ -8589,7 +8597,7 @@
 		(uuid "f2324d0c-329a-4174-b605-cd1957b94cdd")
 	)
 	(via
-		(at 138.5 131.9)
+		(at 138.25 132.1)
 		(size 0.8)
 		(drill 0.4)
 		(layers "F.Cu" "B.Cu")
