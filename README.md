@@ -26,9 +26,9 @@ default. Cut one to isolate that line from the MCU.
 | JP3 | INT (J1.7) | GPIO22 |
 | JP4 | SYNC (J1.8) | GPIO26 |
 
-The Pico's GPIO are 3.3 V and not 5 V tolerant, and the bus I2C lines reach
-GPIO20 and GPIO21 with no level shifter. Keep the bus I2C at 3.3 V until
-that is fixed.
+The Pico's GPIO are 3.3 V and not 5 V tolerant, and all four lines reach them
+with no level shifter. Until that is fixed, cut JP1-JP4 before using the board
+on a 5 V bus.
 
 ## Pico pin map
 
@@ -41,17 +41,21 @@ that is fixed.
 | GPIO22 | INT | bus interrupt, through JP3 |
 | GPIO26 | SYNC | bus sync, through JP4 |
 
-The slice's 5 V enters the Pico's VSYS through D2 (BAT54WS Schottky); VBUS,
-the micro-USB 5 V, stays unconnected.
+The slice's 5 V enters the Pico's VSYS through D2 (BAT54WS Schottky, 100 mA
+average), which keeps USB power out of the slice's 5 V; C5 and C6 decouple
+VSYS. All three are fitted. VBUS, the micro-USB 5 V, stays unconnected.
 
 ## Status
 
 - Built: not yet built; a template, not meant to be built as it stands. The
-  silkscreen title reads "BREAD Slice / Template / SLC_TEMP / R1 03-2026".
+  silkscreen title reads "BREAD Slice / Template / SLC_TEMP / G3 r1 12-2026".
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
+  Hand parts: J1 (PPTC101LGBN-RC), D1 (WS2812B-4020) and A2 (Raspberry Pi Pico,
+  SC0915, plus two 1x20 2.54 mm pin headers; the Pico H, SC0917, has them fitted).
+  To socket A2, fit two 1x20 female headers (Sullins PPTC201LFBN-RC or equal).
 - Tested: no bench records.
 - Known issues:
-  [#6](https://github.com/feastorg/Slice_TEMP_PICO_S2L/issues/6) (apply the
-  template fix pack and put the bus links on their routes),
   [#13](https://github.com/feastorg/Slice_TEMP_PICO_S2L/issues/13) (no I2C
   level shifter between the bus and the Pico).
 
