@@ -2,9 +2,9 @@
 
 A starting point for new BREAD Slice designs, not a board to manufacture on
 its own. It carries the parts every G3 slice shares: the bus socket, the
-AP63205 12 V to 5 V buck, a WS2812B status LED, the e-stop divider and solder
-jumpers that link each bus line to a Raspberry Pi Pico. The rest of the board
-is free for the new design.
+AP63205 12 V to 5 V buck, a WS2812B status LED, the e-stop divider, and solder
+jumpers and level translators that link each bus line to a Raspberry Pi Pico.
+The rest of the board is free for the new design.
 
 **Board:** S, 70 × 100 mm, 2 layers · **MCU:** Raspberry Pi Pico (RP2040) ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
@@ -26,9 +26,17 @@ default. Cut one to isolate that line from the MCU.
 | JP3 | INT (J1.7) | GPIO22 |
 | JP4 | SYNC (J1.8) | GPIO26 |
 
-The Pico's GPIO are 3.3 V and not 5 V tolerant, and the bus I2C lines reach
-GPIO20 and GPIO21 with no level shifter. Keep the bus I2C at 3.3 V until
-that is fixed.
+The bus may run at 5 V or 3.3 V. Two PCA9306 translators, U2 for I2C and U3
+for INT and SYNC, sit between the jumpers and the Pico and hold its pins at
+3.3 V, with a 10k pull-up to the Pico's 3.3 V on each line (R4, R5, R7, R8).
+
+- SCL and SDA get no pull-up on the bus side: the controller's side of the bus
+  provides them.
+- Keep GPIO26 (SYNC) an input. Drive GPIO22 (INT) open-drain: low, or released.
+- JP5, open by default, joins a 10k pull-up (R9) from INT to the slice's 5 V.
+  Bridge it only on a 5 V bus whose controller fits no INT pull-up; bridged, it
+  loads INT while the slice is off.
+- With the slice's 5 V off, both translators are off and do not hold the bus.
 
 ## Pico pin map
 
@@ -36,24 +44,26 @@ that is fixed.
 | --- | --- | --- |
 | GPIO0 | ESTOP_MCU | E-stop input, LOW = stop; R1 (33k) and R2 (68k) divide the bus line down (2.90 V at 4.3 V, 3.54 V at 5.25 V) |
 | GPIO1 | LED | WS2812B status LED (D1) data |
-| GPIO20 | I2C_DAT | bus I2C data (I2C0 SDA), through JP2 |
-| GPIO21 | I2C_CLK | bus I2C clock (I2C0 SCL), through JP1 |
-| GPIO22 | INT | bus interrupt, through JP3 |
-| GPIO26 | SYNC | bus sync, through JP4 |
+| GPIO20 | I2C_DAT | bus I2C data (I2C0 SDA), through JP2 and U2 |
+| GPIO21 | I2C_CLK | bus I2C clock (I2C0 SCL), through JP1 and U2 |
+| GPIO22 | INT | bus interrupt, through JP3 and U3 |
+| GPIO26 | SYNC | bus sync, through JP4 and U3 |
 
-The slice's 5 V enters the Pico's VSYS through D2 (BAT54WS Schottky); VBUS,
-the micro-USB 5 V, stays unconnected.
+The slice's 5 V enters the Pico's VSYS through D2 (BAT54WS Schottky, 100 mA
+average), which keeps USB power out of the slice's 5 V; C5 and C6 decouple
+VSYS. All three are fitted. VBUS, the micro-USB 5 V, stays unconnected.
 
 ## Status
 
 - Built: not yet built; a template, not meant to be built as it stands. The
-  silkscreen title reads "BREAD Slice / Template / SLC_TEMP / R1 03-2026".
+  silkscreen title reads "BREAD Slice / Template / SLC_TEMP / G3 r1 12-2026".
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
+  Hand parts: J1 (PPTC101LGBN-RC), D1 (WS2812B-4020) and A2 (Raspberry Pi Pico,
+  SC0915, plus two 1x20 2.54 mm pin headers; the Pico H, SC0917, has them fitted).
+  To socket A2, fit two 1x20 female headers (Sullins PPTC201LFBN-RC or equal).
 - Tested: no bench records.
-- Known issues:
-  [#6](https://github.com/feastorg/Slice_TEMP_PICO_S2L/issues/6) (apply the
-  template fix pack and put the bus links on their routes),
-  [#13](https://github.com/feastorg/Slice_TEMP_PICO_S2L/issues/13) (no I2C
-  level shifter between the bus and the Pico).
+- Known issues: none open.
 
 ## Use
 
