@@ -1,36 +1,21 @@
 ---
 title: "Testing Instructions"
-description: "Hardware and firmware testing checklist and procedures."
+description: "Bring-up steps for the parts that every Slice made from this template shares."
 ---
 
-Testing procedures for this Slice. Covers manual validation and optional automated checks.
+No board made from this template has been tested yet. These steps cover the shared
+parts only; a Slice made from it adds its own.
 
-## ✅ Hardware Checklist
-
-- [ ] Visual inspection (solder joints, polarity, orientation)
-- [ ] No shorts across power rails
-- [ ] All headers and connectors populated
-
-## ⚡ Power-On Verification
-
-1. Apply logic power (e.g., 5V).
-2. Confirm LED heartbeat (if present).
-3. Measure voltage rails at test points.
-
-## 📟 Functional Tests
-
-| Test        | Method                            | Expected Result                     |
-| ----------- | --------------------------------- | ----------------------------------- |
-| UART output | Connect USB-Serial, open terminal | Data output at expected baud rate   |
-| Input test  | Drive digital/PWM input           | MCU registers or reacts accordingly |
-| Output test | Scope or multimeter at output pin | Output toggles or changes as coded  |
-
-## 🔁 Firmware Regression (if present)
-
-```bash
-pio run -t test
-```
-
-## 📷 Test Setup
-
-<!-- insert annotated image of bench setup under docs/assets/ and insert here -->
+1. **Look:** solder joints, and the direction of U1, U2 and U3, D1, D2, C5 and the Pico.
+2. **Without the Pico, no power:** measure from +12V to ground and from +5V to ground.
+   Neither may be a short.
+3. **12 V on the bus socket, current limit 100 mA, still without the Pico:** +5V reads
+   4.9 to 5.1 V.
+4. **Fit the Pico with the power off, then power up:** +3V3 reads 3.2 to 3.4 V.
+5. **E-stop:** the Pico's e-stop pin (GPIO0) reads LOW with bus pin 6 open, and HIGH with
+   5 V on it through 1 kΩ. Use no internal pull-up.
+6. **LED:** D1 shows red, green and blue in turn.
+7. **I2C:** a controller on the bus finds the Pico, once with the bus pulled up to 5 V
+   and once to 3.3 V.
+8. **USB, with the 12 V off:** the Pico runs, and +5V stays well below 1 V. D2 keeps USB
+   out of the slice, so the Slice may stay in the Loaf.

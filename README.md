@@ -49,9 +49,16 @@ for INT and SYNC, sit between the jumpers and the Pico and hold its pins at
 | GPIO22 | INT | bus interrupt, through JP3 and U3 |
 | GPIO26 | SYNC | bus sync, through JP4 and U3 |
 
-The slice's 5 V enters the Pico's VSYS through D2 (BAT54WS Schottky, 100 mA
-average), which keeps USB power out of the slice's 5 V; C5 and C6 decouple
-VSYS. All three are fitted. VBUS, the micro-USB 5 V, stays unconnected.
+The slice's 5 V enters the Pico's VSYS through D2 (1N5819HW Schottky, 1 A),
+which keeps USB power out of the slice's 5 V; C5 and C6 decouple VSYS. All three
+are fitted. VBUS, the micro-USB 5 V, stays unconnected.
+
+**+3V3 budget: 300 mA** for everything outside the Pico, the limit its datasheet
+recommends. With the Pico itself that is about 0.35 A through D2, by my estimate.
+A design that needs more takes its own regulator from the slice's 5 V.
+
+The Pico's USB socket faces the board's bottom edge. The printed case has no
+opening for it yet: use USB with the case open.
 
 ## Status
 
