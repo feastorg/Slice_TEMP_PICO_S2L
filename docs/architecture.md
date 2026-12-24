@@ -1,46 +1,32 @@
 ---
 title: "Architecture Overview"
-description: "High-level architecture: electrical, firmware, and mechanical design notes."
+description: "What the template provides: power, bus, planes and placement."
 ---
 
-Overview of the electrical, firmware, and mechanical design of this Slice.
+This page describes the template. A Slice made from it replaces this page with its
+own design. The pin map, the jumpers and the assembly notes are in the
+[README](../README.md).
 
-## 🧠 Purpose
+## Power
 
-<!-- Briefly describe the function of the Slice -->
+| Rail | From | Feeds |
+| --- | --- | --- |
+| +12V | bus pins 2 and 9 | the buck U1; free for the new design |
+| +5V | U1, an AP63205 buck, 2 A at most | the Pico's VSYS through D2, the status LED, the translators' enable |
+| +3V3 | the Pico's own regulator | the 3.3 V side of the level translators; 300 mA at most outside the Pico |
 
-This Slice is designed as a template for creating new Slice modules, with variants supporting different mechanical and electrical configurations. It is intended to standardize layout and encourage reuse.
+The ground is a pour on the bottom. The bus's power ground, GNDPWR, joins GND at the net
+tie NT1 only.
 
-## 🔌 Interfaces
+## Bus
 
-| Signal | Connector | Direction | Voltage | Notes |
-| ------ | --------- | --------- | ------- | ----- |
-| ...    | ...       | ...       | ...     | ...   |
+The bus may run at 5 V or 3.3 V. Two PCA9306 translators, U2 and U3, hold the Pico's
+pins at 3.3 V. JP1 to JP4 cut a bus line from the Pico. The e-stop line is only
+divided, by R1 and R2: LOW or open means stop.
 
-## 🪛 MCU Pin Mapping
+## Placement
 
-| MCU Pin | Function | Net | Notes |
-| ------- | -------- | --- | ----- |
-| ...     | ...      | ... | ...   |
-
-### DUMP
-
-- Supported MCU Dev Boards:
-  - Raspberry Pi Pico (RP2040)
-  - Raspberry Pi Pico W (RP2040)
-  - Raspberry Pi Pico 2 (RP2350)
-  - Raspberry Pi Pico 2 W (RP2350)
-## 🔋 Power Domains
-
-- Logic power: ...
-- High-current domain: ...
-
-## 🧩 Mechanical
-
-- Mounting pattern: ...
-- Dimensions: ...
-- Notes: ...
-
----
-
-<!-- Optional: Add block diagrams or images under docs/assets/ -->
+The bus socket, the mounting holes, the buck, the status LED and the Pico are where
+bread-infra's [board formats](https://github.com/feastorg/bread-infra/blob/main/spec/slice/formats.md)
+put them: do not move them. The Pico's USB socket faces the bottom edge. JLC's parts
+are on both sides, so an order is two-sided.

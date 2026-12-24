@@ -8723,7 +8723,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uH Isat>=1.4A"
+		(property "Value" "4.7uH Isat>=3A"
 			(at 169.164 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9316,7 +9316,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT54WS-7-F"
+		(property "Value" "1N5819HW-7-F"
 			(at 196.85 76.962 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9326,7 +9326,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-323_HandSoldering"
+		(property "Footprint" "Diode_SMD:D_SOD-123"
 			(at 196.85 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -9337,7 +9337,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/BAT54WS.pdf"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/1N5819HW.pdf"
 			(at 196.85 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -9348,7 +9348,7 @@
 				)
 			)
 		)
-		(property "Description" "Schottky diode"
+		(property "Description" "Schottky diode, 40 V, 1 A"
 			(at 196.85 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -9359,7 +9359,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54WS-7-F"
+		(property "MPN" "1N5819HW-7-F"
 			(at 196.85 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -9370,7 +9370,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C124205"
+		(property "LCSC" "C82544"
 			(at 196.85 73.66 0)
 			(hide yes)
 			(show_name no)
