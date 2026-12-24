@@ -42,12 +42,21 @@ for INT and SYNC, sit between the jumpers and the Pico and hold its pins at
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| GPIO0 | ESTOP_MCU | E-stop input, LOW = stop; R1 (33k) and R2 (68k) divide the bus line down (2.90 V at 4.3 V, 3.54 V at 5.25 V) |
-| GPIO1 | LED | WS2812B status LED (D1) data |
+| GPIO2 | ESTOP_MCU | E-stop input, LOW = stop; R1 (33k) and R2 (68k) divide the bus line down (2.90 V at 4.3 V, 3.54 V at 5.25 V) |
+| GPIO1 | LED | WS2812B status LED (D1) data, through R10 (430R) |
 | GPIO20 | I2C_DAT | bus I2C data (I2C0 SDA), through JP2 and U2 |
 | GPIO21 | I2C_CLK | bus I2C clock (I2C0 SCL), through JP1 and U2 |
 | GPIO22 | INT | bus interrupt, through JP3 and U3 |
 | GPIO26 | SYNC | bus sync, through JP4 and U3 |
+
+**GPIO2 is the stack's e-stop. Never make it an output, and never switch its pull-up on.**
+Driven HIGH, it hides a stop from this slice and lifts the line of every other one.
+GPIO2 has no default role in the Pico SDK or in the Arduino core, so give it no other.
+
+**Print over USB.** The SDK's `stdio_init_all()` and Arduino's `Serial1` use GPIO0 and
+GPIO1 by default, and GPIO1 is the status LED. Set `pico_enable_stdio_uart(<target> 0)`
+and `pico_enable_stdio_usb(<target> 1)`. GPIO0 is free. Keep GPIO1 low while the slice
+has no 5 V: the LED is then unpowered.
 
 The slice's 5 V enters the Pico's VSYS through D2 (1N5819HW Schottky, 1 A),
 which keeps USB power out of the slice's 5 V; C5 and C6 decouple VSYS. All three
@@ -74,11 +83,14 @@ opening for it yet: use USB with the case open.
 
 ## Use
 
+**Fit the Loaf's printed guide, supply off, and check that pin 1 meets pin 1.** One pin
+off puts 12 V on the bus lines.
+
 Copy the template into a new Slice repository, then rename the board, its
 `slice.yaml` and its silkscreen title.
 
 Firmware: none yet (`firmware/` is a placeholder). A design built from the
-template reads the e-stop on GPIO0 with its internal pull-down turned off (it
+template reads the e-stop on GPIO2 with its internal pull-down turned off (it
 lowers the divided level), and with no pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
 requires of a G3 board.
