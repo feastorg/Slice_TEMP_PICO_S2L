@@ -17,4 +17,5 @@ parts only; a Slice made from it adds its own.
 6. **LED:** D1 shows red, green and blue in turn.
 7. **I2C:** a controller on the bus finds the Pico, once with the bus pulled up to 5 V
    and once to 3.3 V.
-8. **USB:** only with the Slice out of the Loaf, or with the Loaf powered first.
+8. **USB, with the 12 V off:** the Pico runs, and +5V stays well below 1 V. D2 keeps USB
+   out of the slice, so the Slice may stay in the Loaf.
