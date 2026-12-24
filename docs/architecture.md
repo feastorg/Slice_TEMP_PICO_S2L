@@ -12,7 +12,7 @@ own design. The pin map, the jumpers and the assembly notes are in the
 | Rail | From | Feeds |
 | --- | --- | --- |
 | +12V | bus pins 2 and 9 | the buck U1; free for the new design |
-| +5V | U1, an AP63205 buck, 2 A at most | the Pico's VSYS through D2, the status LED, the translators' enable |
+| +5V | U1, an AP63205 buck, 2 A at most; on from about 7.6 V on the bus (R11, R12) | the Pico's VSYS through D2, the status LED, the translators' enable |
 | +3V3 | the Pico's own regulator | the 3.3 V side of the level translators; 300 mA at most outside the Pico |
 
 The ground is a pour on the bottom. The bus's power ground, GNDPWR, joins GND at the net

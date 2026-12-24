@@ -62,6 +62,10 @@ The slice's 5 V enters the Pico's VSYS through D2 (1N5819HW Schottky, 1 A),
 which keeps USB power out of the slice's 5 V; C5 and C6 decouple VSYS. All three
 are fitted. VBUS, the micro-USB 5 V, stays unconnected.
 
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about
+6.7 V (7.4 V at most), so it stays off on a bus that only another Slice's USB feeds.
+A bus dip below 7.4 V can reset the Pico, unless its own USB is plugged in.
+
 **+3V3 budget: 300 mA** for everything outside the Pico, the limit its datasheet
 recommends. With the Pico itself that is about 0.35 A through D2, by my estimate.
 A design that needs more takes its own regulator from the slice's 5 V.
