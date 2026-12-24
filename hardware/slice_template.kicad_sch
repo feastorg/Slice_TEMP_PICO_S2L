@@ -4915,7 +4915,7 @@
 		)
 		(uuid "757f0dd6-de53-42d7-9331-f2d97b846ebd")
 	)
-	(text "Raspberry Pi Pico (RP2040) notes:\n- GPIO are 3.3 V and not 5 V tolerant.\n- ADC inputs are GPIO26-GPIO28 (ADC0-ADC2).\n- Power: the slice 5V enters VSYS through D2 (Schottky). VBUS is the micro-USB 5 V\n  only and stays unconnected (Pico datasheet 4.5, Powering Pico).\n- The four bus lines pass JP1-JP4, then U2 and U3, which hold the Pico side at 3.3 V.\n- E-stop: R1 and R2 bring the 5 V line down to GPIO0 (2.90 V at 4.3 V, 3.54 V at 5.25 V).\n  Firmware must turn off GPIO0's internal pull-down (50-80k), which lowers that level.\n- The LED takes data from GPIO1, and C7 decouples its supply."
+	(text "Raspberry Pi Pico (RP2040) notes:\n- GPIO are 3.3 V and not 5 V tolerant.\n- ADC inputs are GPIO26-GPIO28 (ADC0-ADC2).\n- Power: the slice 5V enters VSYS through D2 (Schottky). VBUS is the micro-USB 5 V\n  only and stays unconnected (Pico datasheet 4.5, Powering Pico).\n- The four bus lines pass JP1-JP4, then U2 and U3, which hold the Pico side at 3.3 V.\n- E-stop: R1 and R2 bring the 5 V line down to GPIO2 (2.90 V at 4.3 V, 3.54 V at 5.25 V).\n  Firmware must turn off GPIO2's internal pull-down (50-80k), which lowers that level.\n- GPIO0 is free: the SDK prints on it by default, so the e-stop must not be there.\n- The LED takes data from GPIO1 through R10, and C7 decouples its supply."
 		(exclude_from_sim no)
 		(at 14.478 252.984 0)
 		(effects
@@ -5466,7 +5466,7 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 54.61) (xy 241.3 106.68)
+			(xy 241.3 54.61) (xy 241.3 111.76)
 		)
 		(stroke
 			(width 0.2032)
@@ -5519,7 +5519,7 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 106.68) (xy 243.84 106.68)
+			(xy 241.3 111.76) (xy 243.84 111.76)
 		)
 		(stroke
 			(width 0.2032)
@@ -5529,23 +5529,22 @@
 		(uuid "26f20f2c-3d59-47c9-ab57-6fbfc46a915d")
 	)
 	(label "ESTOP"
-		(at 243.84 106.68 0)
+		(at 243.84 111.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "cc045065-a800-4b5f-8beb-4ca06b598db4")
 	)
 	(wire
 		(pts
-			(xy 248.92 106.68) (xy 266.7 106.68)
+			(xy 247.65 106.68) (xy 266.7 106.68)
 		)
 		(stroke
-			(width 0.2032)
+			(width 0)
 			(type default)
-			(color 230 5 126 1)
 		)
 		(uuid "33363f11-59a2-447e-acba-d5f830b6690e")
 	)
@@ -5815,7 +5814,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 193.04) (xy 247.65 111.76)
+			(xy 247.65 193.04) (xy 247.65 106.68)
 		)
 		(stroke
 			(width 0)
@@ -6443,11 +6442,12 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 111.76) (xy 266.7 111.76)
+			(xy 248.92 111.76) (xy 266.7 111.76)
 		)
 		(stroke
-			(width 0)
+			(width 0.2032)
 			(type default)
+			(color 230 5 126 1)
 		)
 		(uuid "c9610b46-3f44-461e-81ec-c8443118b9f8")
 	)
@@ -6536,7 +6536,7 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 167.64) (xy 245.11 167.64)
+			(xy 218.44 167.64) (xy 231.14 167.64)
 		)
 		(stroke
 			(width 0.2032)
@@ -6544,6 +6544,17 @@
 			(color 119 0 211 1)
 		)
 		(uuid "d8222674-dc64-4d7a-af61-64f7b0a43cec")
+	)
+	(wire
+		(pts
+			(xy 238.76 167.64) (xy 245.11 167.64)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 119 0 211 1)
+		)
+		(uuid "667d932e-ed59-5e21-a648-7ede8c0c8e1e")
 	)
 	(wire
 		(pts
@@ -6825,7 +6836,7 @@
 		)
 		(uuid "712340c4-ef8e-405e-b24b-7a0ef1731972")
 	)
-	(label "LED"
+	(label "LED_DIN"
 		(at 224.79 167.64 180)
 		(effects
 			(font
@@ -6886,7 +6897,7 @@
 		(uuid "b899be04-348c-40d5-8c7e-a95d8523573e")
 	)
 	(label "ESTOP_MCU"
-		(at 248.92 106.68 0)
+		(at 248.92 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7163,7 +7174,7 @@
 		)
 		(uuid "5b842021-84e6-45b8-a0fc-39973c700a01")
 	)
-	(hierarchical_label "GPIO2"
+	(hierarchical_label "GPIO0"
 		(shape input)
 		(at 332.74 193.04 0)
 		(effects
@@ -8214,7 +8225,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22u 10V X5R"
+		(property "Value" "22u 25V X5R"
 			(at 162.3 141.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8952,7 +8963,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22u 10V X5R"
+		(property "Value" "22u 25V X5R"
 			(at 173.6 141.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9993,6 +10004,108 @@
 			(project ""
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/a4d66d05-b498-454f-8d54-68b671c284b9"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 234.95 167.64 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "195e96e9-5feb-57e2-949c-bb50b7dbf263")
+		(property "Reference" "R10"
+			(at 234.95 162.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "430R 1%"
+			(at 234.95 165.1 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 234.95 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 234.95 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 234.95 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4300T5E"
+			(at 234.95 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23170"
+			(at 234.95 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2244dd98-1b18-5c4b-b1c6-0b292c186a3a")
+		)
+		(pin "2"
+			(uuid "9ae8367c-121b-562e-9f0a-b699ddeb1382")
+		)
+		(instances
+			(project ""
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/a4d66d05-b498-454f-8d54-68b671c284b9"
+					(reference "R10")
 					(unit 1)
 				)
 			)

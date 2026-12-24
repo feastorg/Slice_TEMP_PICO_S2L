@@ -2210,7 +2210,7 @@
 				(justify right)
 			)
 		)
-		(pin "GPIO2" input
+		(pin "GPIO0" input
 			(at 45.72 80.01 0)
 			(uuid "2598b4ef-de3c-4ec1-b793-144e69198ae1")
 			(effects
