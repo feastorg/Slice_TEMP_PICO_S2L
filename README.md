@@ -26,7 +26,7 @@ default. Cut one to isolate that line from the MCU.
 | JP3 | INT (J1.7) | GPIO22 |
 | JP4 | SYNC (J1.8) | GPIO26 |
 
-The bus may run at 5 V or 3.3 V. Two PCA9306 translators, U2 for I2C and U3
+The bus runs at 5 V. Two PCA9306 translators, U2 for I2C and U3
 for INT and SYNC, sit between the jumpers and the Pico and hold its pins at
 3.3 V, with a 10k pull-up to the Pico's 3.3 V on each line (R4, R5, R7, R8).
 
@@ -34,8 +34,8 @@ for INT and SYNC, sit between the jumpers and the Pico and hold its pins at
   provides them.
 - Keep GPIO26 (SYNC) an input. Drive GPIO22 (INT) open-drain: low, or released.
 - JP5, open by default, joins a 10k pull-up (R9) from INT to the slice's 5 V.
-  Bridge it only on a 5 V bus whose controller fits no INT pull-up; bridged, it
-  loads INT while the slice is off.
+  Leave it open: the controller's side pulls INT up
+  ([SI1](https://github.com/feastorg/bread-infra/blob/main/spec/slice/slice-interface-1.md#int-and-sync)).
 - With the slice's 5 V off, both translators are off and do not hold the bus.
 
 ## Pico pin map
